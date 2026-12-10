@@ -1,25 +1,20 @@
 package hellotest
 
-// example straight from scalatest.org
-
 import scala.collection.mutable.Stack
 
-import org.scalatest.flatspec.AnyFlatSpec
-import org.scalatest.Suite
-import org.scalatest.matchers.must.Matchers.*
+/** Demonstrates MUnit assertions for stack order and empty-stack behavior. */
+class StackSpec extends munit.FunSuite:
 
-class StackSpec extends AnyFlatSpec with Suite:
-
-  "A Stack" should "pop values in last-in-first-out order" in:
+  test("a stack pops values in last-in-first-out order"):
     val stack = Stack.empty[Int]
     stack.push(1)
     stack.push(2)
-    stack.pop() must equal(2)
-    stack.pop() must equal(1)
+    assertEquals(stack.pop(), 2)
+    assertEquals(stack.pop(), 1)
 
-  it should "throw NoSuchElementException if an empty stack is popped" in:
+  test("popping an empty stack throws NoSuchElementException"):
     val emptyStack = Stack.empty[Int]
-    an[NoSuchElementException] must be thrownBy:
+    intercept[NoSuchElementException]:
       emptyStack.pop()
 
 end StackSpec
