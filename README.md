@@ -1,6 +1,6 @@
 # hello-scalatest-scala
 
-Small project to get started with Scala and ScalaTest.
+Small project to get started with Scala and MUnit.
 
 
 ## Running the main program
