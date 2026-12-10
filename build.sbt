@@ -16,7 +16,7 @@ scalacOptions ++= Seq(
 
 libraryDependencies ++= Seq(
   "org.apache.commons" %  "commons-collections4" % "4.6.0",
-  "org.scalameta" %% "munit" % "1.3.6" % Test
+  "org.scalameta" %% "munit" % "1.3.1" % Test
 )
 
 enablePlugins(JavaAppPackaging)
